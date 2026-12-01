@@ -1,0 +1,22 @@
+Start Ganache:
+
+ganache --wallet.deterministic --database.dbPath ./ganache-data --chain.chainId 1337 --server.port 8545
+
+Compile and deploy:
+
+truffle compile
+truffle migrate --network development
+
+Redeploy after contract changes:
+
+truffle migrate --reset --network development
+
+Open Truffle console:
+
+truffle console --network development
+
+Save changes to GitHub:
+
+git add .
+git commit -m "Update blockchain implementation"
+git push

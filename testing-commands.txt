@@ -1,0 +1,35 @@
+Initialize
+// Run in PowerShell
+truffle console --network development
+
+// Run inside Truffle console
+let contract = await CertificateRegistry.deployed()
+let accounts = await web3.eth.getAccounts()
+
+Test cases
+// 1. Check owner
+await contract.owner()
+
+// 2. Register certificate
+await contract.registerCertificate("John Smith", "REG001", "CERT001", "Computer Science", "ABC College", "2026-11-30", "a".repeat(64))
+
+// 3. Check existence
+await contract.certificateExists("CERT001")
+
+// 4. Retrieve certificate
+await contract.getCertificate("CERT001")
+
+// 5. Matching hash
+(await contract.getCertificate("CERT001")).fileHash === "a".repeat(64)
+
+// 6. Modified hash
+(await contract.getCertificate("CERT001")).fileHash === "b".repeat(64)
+
+// 7. Nonexistent certificate
+await contract.certificateExists("CERT999")
+
+// 8. Duplicate registration
+await contract.registerCertificate("John Smith", "REG001", "CERT001", "Computer Science", "ABC College", "2026-11-30", "a".repeat(64))
+
+// 9. Unauthorized issuer
+await contract.registerCertificate("Jane Smith", "REG002", "CERT002", "Computer Science", "ABC College", "2026-11-30", "b".repeat(64), {from: accounts[1]})
